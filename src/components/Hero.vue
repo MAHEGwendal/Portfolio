@@ -1,50 +1,108 @@
 <template>
-  <div class="hero bg-iris-950 min-h-screen motion-preset-fade " id="home">
-    <div class="hero-content flex-col lg:flex-row-reverse">
-      <img src="/images/test.jpg" class="max-w-xs lg:max-w-lg rounded-full shadow-2xl border-2 border-iris-200 p-1 mt-20 lg:mt-0 motion-translate-x-in-[200%] motion-translate-y-in-[-0%] motion-duration-[1s] " />
-      <div class="text-center lg:text-left text-iris-50">
-        <h1 class="text-xl motion-preset-slide-right motion-duration-[2s]  ">Bonjour, je suis</h1>
-        <h2 class="text-6xl font-bold mb-4 motion-preset-slide-right motion-duration-[2s] ">Gwendal Mahé !</h2>
-        <p class="lg:pr-20 text-2xl motion-preset-slide-right motion-duration-[2s]">
-          Étudiant en développement informatique, motivé et curieux, à la recherche d'opportunités pour développer mes
-          compétences et gagner en expérience.
-        </p>
-        <div class="flex justify-center lg:justify-start gap-10 lg:gap-15 mt-5 motion-preset-focus motion-duration-[1.5s] ">
-          <button class="btn text-iris-50 bg-iris-200 border-none  rounded-xl p-8 text-lg hover:bg-iris-300 hover:shadow-lg hover:shadow-iris-200/50 hover:scale-105 transition " @click="smoothScrollToProjets">Voir mes<br />projets</button>
-          <a href="/doc/MAHE_CV_SDV.pdf" target="blank"><button class="btn btn-outline rounded-xl border-2 text-iris-50 border-iris-200 p-8 text-lg hover:bg-iris-300 hover:shadow-lg hover:shadow-iris-200/50 hover:scale-105 transition ">
-            Télécharger<br />mon CV
-          </button></a>
-        </div>
+  <section class="relative isolate flex min-h-svh items-center overflow-clip pt-18">
+    <div class="mx-auto grid w-full max-w-7xl items-center gap-x-12 gap-y-10 px-5 py-10 md:px-10 lg:grid-cols-[1.6fr_1fr]">
+      <h1 class="apparait text-4xl leading-none font-bold md:text-5xl lg:self-end">
+        <span class="mb-2 block font-sans text-xl font-normal tracking-normal text-discret">Bonjour, je suis</span>
+        Gwendal Mahé
+      </h1>
 
-        <div class="flex justify-center lg:justify-start gap-15 mt-8 motion-preset-bounce motion-duration-[0.5s]">
-          <a href="https://github.com/MAHEGwendal" target="blank"><img src="/images/github_logo.webp" alt="Logo Github" class="size-15 lg:size-18 hover:scale-110 transition-transform" /></a>
-          <a href="https://www.linkedin.com/in/gwendal-mahé-72ab202b7/" target="blank"><img src="/images/LinkedIn_logo.png" alt="Logo LinkedIn" class="size-15 lg:size-18 hover:scale-110 transition-transform" /></a>
-          <a href="mailto:mahegwendal8@gmail.com">
-          <svg class="size-15 lg:size-18 hover:scale-110 transition-transform" data-slot="icon" fill="#6366f1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true">
-            <path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z">
-            </path>
-            <path
-              d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z">
-            </path>
-          </svg>
-          </a>
-        </div>
+      <div class="flex flex-col items-center gap-7 text-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <img src="/images/photo.webp" alt="Portrait de Gwendal Mahé, bonnet noir et lunettes rondes" width="720" height="720" fetchpriority="high" style="--delai: 150ms" class="apparait aspect-square w-52 rounded-full border-2 border-primary p-1.5 md:w-64 lg:w-[min(100%,45svh,22rem)]" />
+        <p style="--delai: 250ms" class="apparait max-w-lg text-lg leading-relaxed">
+          Étudiant en Mastère Développeur Fullstack à Nantes, en alternance.
+        </p>
+        <a :href="cv" target="_blank" style="--delai: 350ms" class="apparait btn btn-primary btn-lg">Voir mon CV</a>
       </div>
+
+      <nav class="menu-titre lg:self-start" aria-label="Sections">
+        <a v-for="(lien, i) in liens" :key="lien.href" :href="lien.href" class="apparait" :style="{ '--rang': i, '--delai': `${200 + i * 90}ms` }" @pointerenter="actif = i" @focus="actif = i">
+          <span :class="{ actif: actif === i }">{{ lien.nom }}</span>
+        </a>
+      </nav>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
-const smoothScrollToProjets = () => {
-  const element = document.getElementById('projets');
-  if (element) {
-    const navHeight = 64;
-    const elementPosition = element.getBoundingClientRect().top + window.scrollY - navHeight;
-    window.scrollTo({
-      top: elementPosition,
-      behavior: 'smooth'
-    });
-  }
-};
+import { ref } from 'vue'
+import { cv, liens } from '../liens.js'
+
+const actif = ref(2)
 </script>
+
+<style scoped>
+.menu-titre {
+  rotate: -5deg;
+}
+
+.menu-titre a {
+  display: block;
+  width: max-content;
+  margin-left: calc(var(--rang) * 3vw);
+}
+
+.menu-titre a:first-child,
+.menu-titre a:nth-child(2) {
+  margin-left: 0;
+}
+
+.menu-titre span {
+  position: relative;
+  display: block;
+  padding: 0.08em 0.35em;
+  font: 800 clamp(2.5rem, 12.8vw, 6.5rem) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--color-bordure);
+  transition: color 0.25s;
+}
+
+.menu-titre span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-primary);
+  transform: skewX(-14deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-doux);
+}
+
+.menu-titre .actif {
+  color: var(--color-primary-content);
+}
+
+.menu-titre .actif::before {
+  transform: skewX(-14deg);
+}
+
+@media (min-width: 64rem) {
+  .menu-titre a:nth-child(n) {
+    margin-left: calc(var(--rang) * 2.5vw);
+  }
+
+  .menu-titre span {
+    font-size: clamp(3rem, min(6.8vw, 13svh), 6.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-titre span,
+  .menu-titre span::before {
+    transition: none;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .menu-titre {
+      animation: glisse linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes glisse {
+  to { translate: -14vw 0; }
+}
+</style>

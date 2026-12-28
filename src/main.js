@@ -1,5 +1,9 @@
-import { createApp } from 'vue'
+import { createApp, createSSRApp } from 'vue'
 import './style.css'
 import App from './App.vue'
+import { reveal } from './reveal.js'
 
-createApp(App).mount('#app')
+const racine = document.querySelector('#app')
+const creer = racine.hasChildNodes() ? createSSRApp : createApp
+
+creer(App).directive('reveal', reveal).mount(racine)
