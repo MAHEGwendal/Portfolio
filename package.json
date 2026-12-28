@@ -16,7 +16,6 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
     "daisyui": "^5.5.14",
-    "tailwindcss-motion": "^1.1.1",
     "vite": "^7.2.4"
   }
 }
